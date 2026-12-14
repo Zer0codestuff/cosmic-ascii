@@ -753,7 +753,7 @@ function moonMarkup(body, m) {
   const r = m.r * body.R, k = m.k, T = m.period, th0 = m.start;
   const content = m.name
     ? gridText(renderBody({ name: m.name, flat: true, kind: 'rock', R: m.R }, 0).globe)
-    : `<text class="${classOf(m.dot)} MD">&#8226;</text>`;
+    : `<text class="${classOf(m.dot)} MD">•</text>`;
   const orbiting = `<g transform="scale(1 ${k})"><g transform="rotate(${th0})"><g>${rotate(0, 360, T)}<g transform="translate(${num(r)} 0)"><g transform="rotate(${-th0})"><g>${rotate(0, -360, T)}<g transform="scale(1 ${num(1 / k * 1000) / 1000})">${content}</g></g></g></g></g></g></g>`;
   // In front of the globe while the angle is in (0, 180): lower on screen.
   const from = (((0 - th0) / 360) % 1 + 1) % 1, to = (((180 - th0) / 360) % 1 + 1) % 1;
@@ -950,7 +950,7 @@ const fillCss = [...classes].map(([fill, cls]) => `.${cls}{fill:${fill}}`).join(
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VIEW.w} ${VIEW.h}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><style>svg{background:#000}text{font-family:Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:${FONT}px;white-space:pre;dominant-baseline:central}${fillCss}.ORB{fill:none;stroke:#fff;stroke-opacity:.17;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:0 7}.BELT path{stroke:#bfb6a6;stroke-opacity:.45;stroke-width:2.4;stroke-linecap:round}.TW{font-size:10px;fill:#ccd6ff}.MD{font-size:9px;text-anchor:middle;dominant-baseline:central}.CT{font-size:6.5px}.CH{font-size:10px;text-anchor:middle;dominant-baseline:central}${css.join('')}</style><defs>${shades.join('')}</defs><rect x="-1200" y="-1600" width="4000" height="4000" fill="#000"/>${starField()}${twinkles()}${meteors}<g><g transform="translate(${CENTRE.x} ${CENTRE.y})"><rect x="-1000" y="-700" width="2000" height="1400" fill="none"/><g class="ORB">${orbitMarkup}</g>${beltMarkup()}${sun.corona}<g transform="scale(1 ${K})">${back.join('')}</g>${sun.disc}<g transform="scale(1 ${K})">${front.join('')}</g>${comet}</g></g>${astronaut}</svg>`;
 
-for (const bad of [/href=/, /<use\b/, /<a[\s>]/, /\sstyle=/, /@media\s*\((?!prefers-)/, /mask-image/, /vector-effect/, /shape-rendering/, /type="scale" values="[^"]*-/]) {
+for (const bad of [/&(?!(?:amp|lt|gt|quot|apos);)/, /href=/, /<use\b/, /<a[\s>]/, /\sstyle=/, /@media\s*\((?!prefers-)/, /mask-image/, /vector-effect/, /shape-rendering/, /type="scale" values="[^"]*-/]) {
   if (bad.test(svg)) throw new Error(`scene holds markup the app drops: ${bad}`);
 }
 const styleText = /<style>([\s\S]*?)<\/style>/.exec(svg)[1];

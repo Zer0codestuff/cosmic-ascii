@@ -162,6 +162,9 @@ with the tsconfig from the types header (`jsxFactory: h`).
   queries, `mask-image` and `vector-effect`. ids and `url(#...)` are allowed
   (the shade gradients use them). The app itself drops `<a>`, `image`,
   `foreignObject`, scripts and non-local `href`.
+- In the scene, write non-ASCII glyphs literally. Engine 2.1.345 skips the
+  whole backdrop if the SVG holds any character reference other than
+  `&amp; &lt; &gt; &quot; &apos;`. The build refuses them.
 - Keep `width="100%" height="100%"` on the root `<svg>`.
 - Never use viewport media queries, CSS `mask-image`, `vector-effect`,
   `shape-rendering` or a negative `scale` animation in the scene: they
